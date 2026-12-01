@@ -42,7 +42,7 @@ jobs:
 
       # O mesmo dist/ testado acima é o que vai para produção (um único build).
       - name: Guardar dist para o deploy
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist
