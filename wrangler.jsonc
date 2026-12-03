@@ -1,13 +1,36 @@
-// Cloudflare Workers com Static Assets: o site é 100% estático,
-// então não existe código de Worker. A Cloudflare só serve a pasta dist/.
+// Cloudflare Workers com Static Assets: o site continua 100% estático (pasta dist/).
+// O único código de Worker é a API da lista de espera do curso Laravel Rust (worker/index.js),
+// que só roda em /api/* (run_worker_first). Todo o resto é servido direto dos arquivos.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "felipe-amaral-portfolio",
   "compatibility_date": "2026-10-01",
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  // Banco da lista de espera. Crie com `npx wrangler d1 create lista-laravelrust` e cole o database_id aqui.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lista-laravelrust",
+      "database_id": "COLE_AQUI_O_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Valores públicos. Segredos (UNSUB_SECRET, IP_SALT e, se usar e-mail automático, RESEND_API_KEY)
+  // vão com `npx wrangler secret put NOME`. Com MAIL_FROM ou GUIDE_URL vazios, ninguém recebe e-mail:
+  // a inscrição só fica guardada no banco.
+  "vars": {
+    "ALLOWED_ORIGINS": "https://feliperigler.dev",
+    "MAIL_FROM": "",
+    "GUIDE_URL": ""
+  },
+  // Logs do Worker no painel da Cloudflare (erros do envio de e-mail aparecem aqui).
+  "observability": { "enabled": true },
   // Branches que não são a main viram "previews" (npx wrangler preview), que exigem este bloco.
   "previews": {}
 }

@@ -3,7 +3,7 @@ import { artigos, casos } from '../lib/colecoes';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site?.toString().replace(/\/$/, '') ?? '';
-  const fixas = ['/', '/curriculo/', '/cursos/', '/portfolio/', '/artigos/', '/videos/'];
+  const fixas = ['/', '/curriculo/', '/cursos/', '/portfolio/', '/artigos/', '/videos/', '/laravelrust/', '/laravelrust/privacidade/'];
   const dinamicas = [
     ...(await artigos()).filter((a) => !a.data.rascunho).map((a) => `/artigos/${a.id}/`),
     ...(await casos()).filter((c) => !c.data.rascunho).map((c) => `/portfolio/${c.id}/`),
