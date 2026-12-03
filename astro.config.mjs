@@ -1,16 +1,44 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeMermaid from 'rehype-mermaid';
 import rehypeTableWrap from './src/lib/rehype-table-wrap.mjs';
 import rehypeDiagramWrap from './src/lib/rehype-diagram-wrap.mjs';
 
+// `npm run dev`: o Vite não abre o index.html de pastas dentro de public/ (ex.: /laravelrust/ dá 404).
+// Na Cloudflare isso já funciona sozinho; este ajuste vale só para o servidor local.
+/** @type {import('astro').AstroIntegration} */
+const indexDasPastasDoPublic = {
+  name: 'index-das-pastas-do-public',
+  hooks: {
+    'astro:server:setup': ({ server }) => {
+      server.middlewares.stack.unshift({
+        route: '',
+        handle: (req, _res, next) => {
+          try {
+            const [caminho, query] = (req.url ?? '').split('?');
+            const pasta = decodeURIComponent(caminho).replace(/\/+$/, '');
+            if (pasta && !/\.[a-z0-9]+$/i.test(pasta) && existsSync(join('public', pasta, 'index.html'))) {
+              req.url = `${pasta}/index.html${query ? `?${query}` : ''}`;
+            }
+          } catch {
+            // caminho estranho: segue o fluxo normal
+          }
+          next();
+        },
+      });
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://feliperigler.dev',
   output: 'static',
   // MDX para os artigos que precisam de componentes (ex.: demo de clickjacking).
-  integrations: [mdx()],
+  integrations: [mdx(), indexDasPastasDoPublic],
   // Astro 7 passou a remover espaços entre elementos (regra JSX). Mantém o comportamento do v6.
   compressHTML: true,
   build: {

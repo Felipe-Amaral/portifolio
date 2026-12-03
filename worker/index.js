@@ -146,7 +146,9 @@ async function enviarGuia(env, email, nome, origin) {
 // ---------------------------------------------------------------- utilitários
 
 function origemPermitida(request, env, url) {
-  const permitidas = String(env.ALLOWED_ORIGINS || url.origin).split(',').map((s) => s.trim()).filter(Boolean);
+  // A própria origem do site sempre vale (produção, `wrangler dev` em localhost, preview);
+  // ALLOWED_ORIGINS acrescenta outras, se precisar.
+  const permitidas = [url.origin, ...String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean)];
   const origin = request.headers.get('Origin');
   if (origin) return permitidas.includes(origin);
   const referer = request.headers.get('Referer');
