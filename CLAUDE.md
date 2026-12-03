@@ -65,6 +65,8 @@ Arquivos que começam com `_` são ignorados pelas coleções. `rascunho: true` 
   do site. Usa a identidade **Elefante de Cobre** (papel, cobre, DM Sans + Bitter itálico), não a Red Team Ops:
   as regras de identidade e movimento acima não valem para essa pasta. As de segurança valem (sem inline, CSP intacta).
 - Os estilos de cada elemento viraram classes `s-*` em `laravelrust.css`; o comportamento está em `app.js`.
+- Único script de terceiros do site: o chat da JivoChat, só em `public/laravelrust/index.html`, com uma CSP própria
+  para `/laravelrust/*` no `_headers` (libera `*.jivosite.com` e estilos inline). Não leve isso para outras páginas.
 - O formulário envia para `POST /api/lista`, o único código de Worker do site (`worker/index.js`, só roda em `/api/*`).
   Guarda no D1 (`lista-laravelrust`, tabela `leads`, migrações em `migrations/`). Envio do guia por e-mail é opcional
   (Resend), ligado pelas variáveis do `wrangler.jsonc` e pelos segredos `RESEND_API_KEY` e `UNSUB_SECRET`.

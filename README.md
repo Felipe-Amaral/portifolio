@@ -166,6 +166,9 @@ Erros de envio aparecem nos logs do Worker, no painel da Cloudflare.
 - **CSP estrita** em `public/_headers`: só scripts e estilos do próprio domínio. O build nunca gera `<script>` ou `<style>` inline
   (`astro.config.mjs`), e o CI falha se aparecer algum. A landing do curso segue a mesma regra.
 - Vídeos usam `youtube-nocookie.com`. Nenhum script de terceiros, nenhum rastreador.
+  A única exceção é o chat da JivoChat na landing do curso: a CSP de `/laravelrust/*` no `_headers` libera
+  `*.jivosite.com` só nessas páginas. O `npm run dev` não aplica o `_headers`; para ver o chat com a CSP de verdade,
+  use o `wrangler dev` ou confira o console do navegador depois do deploy.
 - A API da lista barra robôs no próprio servidor, sem captcha de terceiros, e nunca guarda o IP, só um hash dele.
 - HSTS com preload, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy` e `Permissions-Policy`.
 - O Dependabot abre PRs semanais para atualizar dependências, e o CI roda `npm audit`.

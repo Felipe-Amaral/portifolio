@@ -35,6 +35,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2F6E
 [hidden]{display:none!important}
 .js-level[aria-pressed="true"]{background:#231D19!important;color:#FFF8EE!important}
 .lp-sticky.is-off{display:none!important}
+@media (max-width:760px){.lp-sticky{right:92px!important}}
 .lp-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
 .lp-btn[disabled]{opacity:.7;cursor:progress}
 /* estilos de cada elemento */

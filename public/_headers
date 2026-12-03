@@ -23,3 +23,10 @@
 
 /laravelrust/fontes/*
   Cache-Control: public, max-age=86400
+
+# Landing do curso Laravel Rust: mesma política do site, mais o chat da JivoChat (script, estilos injetados,
+# imagens, sons e conexão em tempo real nos domínios *.jivosite.com). O "!" tira a CSP do bloco /* acima
+# só para estas páginas; o resto do site continua sem nenhum script de terceiros.
+/laravelrust/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://*.jivosite.com; style-src 'self' 'unsafe-inline' https://*.jivosite.com; img-src 'self' data: blob: https://*.jivosite.com; font-src 'self' data: https://*.jivosite.com; media-src 'self' https://*.jivosite.com; connect-src 'self' https://*.jivosite.com wss://*.jivosite.com; frame-src https://*.jivosite.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
