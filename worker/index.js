@@ -55,6 +55,8 @@ async function inscrever(request, env, ctx, url) {
   const email = String(dados.email || '').trim().toLowerCase();
   const nome = limpar(dados.nome, 80);
   const nivel = NIVEIS.has(String(dados.nivel || '')) ? String(dados.nivel || '') : '';
+  // Caixa "Também quero receber os lançamentos dos próximos cursos": consentimento separado, desmarcado por padrão.
+  const outros = ['1', 'on', 'true'].includes(String(dados.outros || '').toLowerCase()) ? 1 : 0;
 
   // Robôs: campo escondido preenchido ou envio rápido demais. Responde "ok" sem gravar nada.
   const t = Number(dados.t || 0);
@@ -64,19 +66,21 @@ async function inscrever(request, env, ctx, url) {
     return responder(false, 400, { erro: 'Confere o e-mail? Parece que falta alguma coisa.' });
   }
 
-  // A lista guarda só nome, e-mail e nível em Rust (mais a data e a versão do aceite). Nada de IP.
+  // A lista guarda só nome, e-mail, nível em Rust e a escolha sobre os próximos cursos (mais a data e a
+  // versão do aceite). Nada de IP.
   const linha = await env.DB.prepare(
-    `INSERT INTO leads (email, nome, nivel, consentimento, consentido_em)
-     VALUES (?1, ?2, ?3, ?4, datetime('now'))
+    `INSERT INTO leads (email, nome, nivel, aceita_outros, consentimento, consentido_em)
+     VALUES (?1, ?2, ?3, ?4, ?5, datetime('now'))
      ON CONFLICT(email) DO UPDATE SET
        nome = COALESCE(NULLIF(excluded.nome, ''), leads.nome),
        nivel = COALESCE(NULLIF(excluded.nivel, ''), leads.nivel),
+       aceita_outros = excluded.aceita_outros,
        consentimento = excluded.consentimento,
        consentido_em = excluded.consentido_em,
        atualizado_em = datetime('now'),
        descadastrado_em = NULL
      RETURNING guia_enviado_em`,
-  ).bind(email, nome, nivel, CONSENTIMENTO).first();
+  ).bind(email, nome, nivel, outros, CONSENTIMENTO).first();
 
   const envioAtivo = Boolean(env.RESEND_API_KEY && env.MAIL_FROM && env.GUIDE_URL && env.UNSUB_SECRET);
   if (envioAtivo && !(linha && linha.guia_enviado_em)) {

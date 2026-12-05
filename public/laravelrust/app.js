@@ -65,6 +65,7 @@
         nome: nomeEl ? nomeEl.value.trim() : '',
         email: email,
         nivel: form.nivel ? form.nivel.value : '',
+        outros: form.outros && form.outros.checked ? '1' : '',
         site: form.site ? form.site.value : '',
         t: loadedAt
       };
