@@ -1,6 +1,7 @@
 # feliperigler.dev
 
-Site pessoal de Felipe Rigler: currículo, portfólio, artigos e vídeos sobre arquitetura no dia a dia.
+Site pessoal de Felipe Rigler: currículo, vitrine do canal do YouTube e chamada dos cursos (o primeiro é o Laravel Rust).
+Artigos e portfólio saíram em dez/2026; a versão antiga fica na branch `arquivo/v1-artigos-portfolio`, só como histórico.
 Feito com [Astro](https://astro.build) como site 100% estático e publicado na Cloudflare.
 Identidade visual: **Red Team Ops** (escuro, vermelho, monoespaçado, HUD e terminal).
 
@@ -29,9 +30,9 @@ No `npm run dev`, os rascunhos (`rascunho: true`) aparecem. No site publicado, n
 | Resumo, formação e competências | `src/data/curriculo.ts` |
 | Experiências profissionais | `src/content/experiencias.yaml` |
 | Cursos livres (Training Log) | `src/content/cursos.yaml` |
-| Artigos | `src/content/artigos/*.md` |
-| Estudos de caso (portfólio) | `src/content/casos/*.md` |
-| Vídeos | `src/content/videos.yaml` |
+| Itens do menu | `src/data/site.ts` (`nav`) |
+| Vídeos do YouTube (Home e /youtube/) | `src/content/videos.yaml` |
+| Redirecionamento das URLs antigas | `public/_redirects` |
 | Cores, fontes, animações | `src/styles/global.css` |
 | Foto | `public/images/felipe-hero.jpg` |
 | Cabeçalhos de segurança | `public/_headers` |
@@ -43,14 +44,9 @@ Regra do currículo: **competências são só o que foi usado em produção**. C
 Todo conteúdo novo é um commit. Ao dar `git push` na `main`, a Cloudflare faz o build e publica em 1 ou 2 minutos.
 Dá para fazer pelo celular, editando os arquivos direto no GitHub.
 
-**Artigo novo:** copie `src/content/artigos/_modelo-adr.md` para um nome sem `_` (ex.: `race-conditions-na-bilhetagem.md`),
-preencha e troque `rascunho: true` para `false`. O nome do arquivo vira a URL `/artigos/race-conditions-na-bilhetagem/`.
-Cada `## Título` entra no índice lateral. A caixa "Red Team View" é o bloco `<aside class="redteam">`.
-
-**Estudo de caso:** mesmo processo, a partir de `src/content/casos/_modelo-caso.md`. O caso com `destaque: true` aparece grande no topo do portfólio.
-
 **Vídeo:** suba no YouTube e adicione um item em `src/content/videos.yaml` (o arquivo tem um exemplo comentado).
-Para mostrar o vídeo dentro de um artigo, coloque `video: ID-do-YouTube` no topo do artigo.
+Ele entra sozinho no carrossel da Home (os 6 mais recentes, pela data) e em `/youtube/`.
+Use `tipo: CHANGELOG` para os episódios do Changelog.
 
 **Curso:** adicione um item em `src/content/cursos.yaml` com `id` novo (ex.: `c116`).
 Use `destaque: true` para ele aparecer no currículo.

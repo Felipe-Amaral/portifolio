@@ -1,11 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { formatarData } from '../lib/colecoes';
 
 interface Props {
   video: CollectionEntry<'videos'>;
   filtro?: boolean;
+  reveal?: boolean;
 }
-const { video, filtro = false } = Astro.props;
+const { video, filtro = false, reveal = true } = Astro.props;
 const v = video.data;
 const href = `https://www.youtube.com/watch?v=${v.youtube}`;
 ---
@@ -16,16 +18,16 @@ const href = `https://www.youtube.com/watch?v=${v.youtube}`;
   target="_blank"
   rel="noopener noreferrer"
   data-filter-item={filtro ? '' : undefined}
-  data-area={filtro ? v.serie : undefined}
-  data-reveal
+  data-area={filtro ? v.tipo : undefined}
+  data-reveal={reveal ? '' : undefined}
 >
   <div class="thumb">
     <img src={`https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
     <span class="play" aria-hidden="true">▶</span>
     <span class="lock" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="thumb__meta thumb__serie">{v.serie}</span>
+    <span class="thumb__meta thumb__serie">{v.tipo}</span>
     {v.duracao && <span class="thumb__meta thumb__dur">{v.duracao}</span>}
   </div>
   <strong>{v.titulo}</strong>
-  <span class="small muted">EP. {String(v.episodio).padStart(2, '0')}{v.artigo ? ' // + ARTIGO' : ''}</span>
+  <span class="small muted">{formatarData(v.data)} // ASSISTIR NO YOUTUBE ↗</span>
 </a>

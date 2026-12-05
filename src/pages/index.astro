@@ -2,31 +2,24 @@
 import Base from '../layouts/Base.astro';
 import TitleLockup from '../components/TitleLockup.astro';
 import SectionHead from '../components/SectionHead.astro';
-import ArticleCard from '../components/ArticleCard.astro';
 import VideoCard from '../components/VideoCard.astro';
-import { artigos, videos } from '../lib/colecoes';
+import { videos } from '../lib/colecoes';
+import { site } from '../data/site';
 
-const ultimosArtigos = (await artigos()).slice(0, 3);
-const ultimosVideos = (await videos()).slice(0, 3);
-
-const frentes = [
-  { n: '01', titulo: 'ARQUITETURA', texto: 'Software e soluções: decisões registradas, trade-offs explícitos e desenhos que o time consegue manter.' },
-  { n: '02', titulo: 'DEVOPS', texto: 'Pipelines de CI/CD, infraestrutura e deploys que não dependem de coragem.' },
-  { n: '03', titulo: 'SRE', texto: 'Idempotência, concorrência, observabilidade e resposta a incidentes, com postmortem sem culpados.' },
-  { n: '04', titulo: 'DEVSECOPS // RED TEAM', texto: 'Segurança pensada no desenho: controle de acesso, auditoria e o olhar de quem tenta quebrar.' },
-];
+// Carrossel: os 6 vídeos mais recentes de src/content/videos.yaml.
+const ultimos = (await videos()).slice(0, 6);
+const total = String(ultimos.length).padStart(2, '0');
 ---
-
 <Base>
   <section class="hero">
     <TitleLockup kicker="WHOAMI // ARCHITECT" meta="ENGENHARIA // ARQUITETURA // DEVOPS // SRE // DEVSECOPS" lines={['FELIPE', 'RIGLER']} bar="SOFTWARE & SOLUTION ARCHITECT">
       <p class="lead a-flicker d10">
-        Projeto sistemas pensando em como eles vão falhar e em como vão ser atacados. Aqui eu mostro, com casos reais, como resolvo problemas de
-        arquitetura do dia a dia.
+        Programo há 14 anos. No canal eu mostro como é trabalhar de verdade com IA no dia a dia, sem benchmark, e o resto do que eu faço:
+        arquitetura, backend e infraestrutura.
       </p>
       <div class="row a-flicker d11">
-        <a class="btn btn--red" href="/curriculo/">VER CURRÍCULO ▸</a>
-        <a class="btn btn--line" href="/artigos/">LER ARTIGOS</a>
+        <a class="btn btn--red" href="/youtube/">ASSISTIR NO YOUTUBE ▸</a>
+        <a class="btn btn--line" href="/curriculo/">VER CURRÍCULO</a>
       </div>
     </TitleLockup>
 
@@ -51,39 +44,63 @@ const frentes = [
     </div>
   </section>
 
-  <section aria-labelledby="frentes" class="stack">
-    <SectionHead id="frentes" title="SCOPE // O QUE EU FAÇO" meta="QUATRO FRENTES, UM MESMO SISTEMA" />
-    <div class="grid grid--4">
-      {frentes.map((f) => (
-        <div class="card" data-reveal>
-          <span class="cyan">$ {f.n}</span>
-          <h3>{f.titulo}</h3>
-          <p>{f.texto}</p>
+  <section aria-labelledby="ultimos" class="stack">
+    <SectionHead id="ultimos" title="LATEST // YOUTUBE" meta="ÚLTIMOS VÍDEOS DO CANAL" />
+    {ultimos.length ? (
+      <div class="car" data-carousel>
+        <div class="car__controls">
+          <span class="car__count" aria-live="polite"><b data-car-pos>01</b> / {total}</span>
+          <button class="car__arrow" type="button" data-car-prev aria-label="Vídeo anterior">◂</button>
+          <button class="car__arrow" type="button" data-car-next aria-label="Próximo vídeo">▸</button>
         </div>
-      ))}
+        <ul class="car__track" data-car-track aria-label="Últimos vídeos" tabindex="0">
+          {ultimos.map((v) => (
+            <li class="car__slide" data-car-slide>
+              <VideoCard video={v} reveal={false} />
+            </li>
+          ))}
+        </ul>
+        <div class="car__foot">
+          <div class="car__dots" role="group" aria-label="Escolher vídeo">
+            {ultimos.map((v, i) => (
+              <button class="car__dot" type="button" data-car-dot={i} aria-label={`Ir para o vídeo ${i + 1}: ${v.data.titulo}`} aria-current={i === 0 ? 'true' : 'false'}><i></i></button>
+            ))}
+          </div>
+          <a class="more" href="/youtube/">TODOS OS VÍDEOS ▸</a>
+        </div>
+      </div>
+    ) : (
+      <p class="empty" data-reveal>
+        [~] primeiro vídeo ..... em edição
+        {site.links.youtube && <a href={site.links.youtube} target="_blank" rel="me noopener noreferrer">ver o canal ↗</a>}
+      </p>
+    )}
+  </section>
+
+  <section aria-labelledby="curso" class="stack">
+    <SectionHead id="curso" title="NEW MISSION // CURSO" meta="MEU PRIMEIRO CURSO, LISTA DE ESPERA ABERTA" />
+    <div class="course" data-reveal>
+      <i class="course__c" aria-hidden="true"></i>
+      <i class="course__c" aria-hidden="true"></i>
+      <div class="course__body">
+        <span class="tag">CURSO // LARAVEL RUST</span>
+        <h3 class="course__title">Seu Laravel,<br />forjado em <em>Rust</em>.</h3>
+        <p class="course__text">
+          Aprenda Rust com o Laravel que você já domina. Quem entra na lista ganha o guia em PDF com rota, validação, model e job lado a lado
+          em PHP e em Rust.
+        </p>
+        <div class="row">
+          <a class="btn btn--red" href="/laravelrust/">QUERO O GUIA GRÁTIS ▸</a>
+          <span class="course__cmd">$ open feliperigler.dev/laravelrust</span>
+        </div>
+      </div>
+      <img src="/images/laravelrust-elefante.webp" alt="Elefante do PHP sendo refeito em cobre por um caranguejo do Rust" width="880" height="472" loading="lazy" />
     </div>
-  </section>
-
-  <section aria-labelledby="artigos" class="stack">
-    <SectionHead id="artigos" title="FIELD NOTES // ARTIGOS" meta="COMO EU RESOLVO, PASSO A PASSO" more={ultimosArtigos.length ? { href: '/artigos/', label: 'TODOS OS ARTIGOS' } : undefined} />
-    {ultimosArtigos.length ? (
-      <div class="grid">{ultimosArtigos.map((a) => <ArticleCard artigo={a} />)}</div>
-    ) : (
-      <p class="empty" data-reveal>[~] primeiro artigo ..... em preparação</p>
-    )}
-  </section>
-
-  <section aria-labelledby="videos" class="stack">
-    <SectionHead id="videos" title="DEBRIEF // VÍDEOS" meta="ARQUITETURA DESENHADA AO VIVO" more={ultimosVideos.length ? { href: '/videos/', label: 'TODOS OS VÍDEOS' } : undefined} />
-    {ultimosVideos.length ? (
-      <div class="grid">{ultimosVideos.map((v) => <VideoCard video={v} />)}</div>
-    ) : (
-      <p class="empty" data-reveal>[~] primeiro episódio ..... em preparação</p>
-    )}
   </section>
 </Base>
 
 <script>
   import '../scripts/boot';
   import '../scripts/photo';
+  import '../scripts/carousel';
 </script>

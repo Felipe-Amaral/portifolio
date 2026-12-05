@@ -1,0 +1,9 @@
+# Redirecionamentos (Cloudflare Workers Static Assets).
+# Dez 2026: o site deixou de ter artigos e portfólio (versão antiga guardada na branch arquivo/v1-artigos-portfolio)
+# e a página de vídeos passou a ser /youtube/.
+/videos /youtube/ 301
+/videos/ /youtube/ 301
+/artigos /youtube/ 301
+/artigos/* /youtube/ 301
+/portfolio /curriculo/ 301
+/portfolio/* /curriculo/ 301
