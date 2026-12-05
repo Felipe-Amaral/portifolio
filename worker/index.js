@@ -25,6 +25,10 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
+      // Sem o banco D1 configurado (wrangler.jsonc), a lista ainda não está aberta: não grava nada.
+      if (url.pathname.startsWith('/api/') && !env.DB) {
+        return json({ ok: false, erro: 'A lista de espera abre em breve. Volte daqui a pouco?' }, 503);
+      }
       if (url.pathname === '/api/lista') {
         if (request.method === 'POST') return await inscrever(request, env, ctx, url);
         return json({ ok: false, erro: 'Use POST.' }, 405, { Allow: 'POST' });
