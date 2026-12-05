@@ -11,7 +11,7 @@ const hoje = new Date().toISOString().slice(0, 10);
   <a class="brand a-wipe d1" href="/">▌{site.nome.toUpperCase()}</a>
   <nav class="nav a-wipe d3" aria-label="Principal">
     {nav.map((item) => (
-      <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+      <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}{item.tag && <b class="nav-tag">{item.tag}</b>}</a>
     ))}
   </nav>
   <span class="rec a-wipe d5"><span class="rec__dot" aria-hidden="true">●</span> REC {hoje}</span>
@@ -34,20 +34,22 @@ const hoje = new Date().toISOString().slice(0, 10);
               <span class="mnav__mark" aria-hidden="true">{atual ? '▸' : ''}</span>
               <span class="mnav__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span>{item.label}</span>
+              {item.tag && <b class="nav-tag">{item.tag}</b>}
             </a>
           </li>
         );
       })}
     </ul>
     <div class="mnav__foot">
-      {(site.links.linkedin || site.links.github) && (
+      {(site.links.linkedin || site.links.github || site.links.youtube) && (
         <div class="mnav__links">
           {site.links.linkedin && <a href={site.links.linkedin} target="_blank" rel="me noopener noreferrer">LINKEDIN ↗</a>}
           {site.links.github && <a href={site.links.github} target="_blank" rel="me noopener noreferrer">GITHUB ↗</a>}
+          {site.links.youtube && <a href={site.links.youtube} target="_blank" rel="me noopener noreferrer">YOUTUBE ↗</a>}
         </div>
       )}
       <div class="mnav__meta">
-        <span>PENSE COMO O ATACANTE.<br />CONSTRUA COMO QUEM DEFENDE.</span>
+        <span>{site.slogan}</span>
         <span class="mnav__rec"><span class="rec__dot" aria-hidden="true">●</span> REC</span>
       </div>
     </div>

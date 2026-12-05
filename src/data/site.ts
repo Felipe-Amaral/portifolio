@@ -4,9 +4,9 @@ export const site = {
   nomeCompleto: 'Felipe Rigler Perucci Machado do Amaral',
   titulo: 'Felipe Rigler // Arquiteto de Software',
   descricao:
-    'Engenheiro de software sênior e arquiteto. Currículo, portfólio, artigos e vídeos sobre como resolvo problemas de arquitetura do dia a dia.',
+    'Engenheiro de software sênior há 14 anos. Vídeos no YouTube sobre IA no dia a dia de quem programa, arquitetura e backend, e o curso Laravel Rust.',
   url: 'https://feliperigler.dev',
-  slogan: 'PENSE COMO O ATACANTE. CONSTRUA COMO QUEM DEFENDE.',
+  slogan: 'FELIPE RIGLER // ENGENHEIRO DE SOFTWARE',
   links: {
     linkedin: 'https://www.linkedin.com/in/felipe-perucci-machado-do-amaral',
     github: '', // ex.: 'https://github.com/feliperigler'
@@ -17,10 +17,11 @@ export const site = {
   curriculoPdf: '',
 };
 
-export const nav = [
+// Menu principal. "tag" aparece ao lado do item (ex.: curso novo).
+// Quando houver mais de um curso, troque o item do Laravel Rust por um item "CURSOS" com submenu.
+export const nav: { href: string; label: string; tag?: string }[] = [
   { href: '/', label: 'HOME' },
   { href: '/curriculo/', label: 'CURRÍCULO' },
-  { href: '/portfolio/', label: 'PORTFÓLIO' },
-  { href: '/artigos/', label: 'ARTIGOS' },
-  { href: '/videos/', label: 'VÍDEOS' },
+  { href: '/youtube/', label: 'YOUTUBE' },
+  { href: '/laravelrust/', label: 'LARAVEL RUST', tag: 'NOVO' },
 ];

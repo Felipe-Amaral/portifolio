@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob, file } from 'astro/loaders';
+import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Experiências profissionais (currículo). Ordem: a menor "ordem" aparece primeiro.
@@ -34,56 +34,16 @@ const cursos = defineCollection({
   }),
 });
 
-// Artigos em Markdown, um arquivo por artigo.
-const artigos = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/artigos' }),
-  schema: z.object({
-    titulo: z.string(),
-    descricao: z.string(),
-    data: z.coerce.date(),
-    tipo: z.enum(['ADR', 'FIELD NOTES', 'INCIDENT REPORT', 'THREAT MODEL', 'SRE', 'DEBRIEF']).default('FIELD NOTES'),
-    tags: z.array(z.string()).default([]),
-    video: z.string().optional(), // ID do vídeo no YouTube
-    podcast: z
-      .object({
-        arquivo: z.string(), // ex.: '/audio/headers-http-camada-sem-dono.mp3'
-        tamanho: z.string().optional(), // ex.: '~10 MB'
-        duracao: z.string().optional(), // ex.: '10:52'
-      })
-      .optional(),
-    rascunho: z.boolean().default(false),
-  }),
-});
-
-// Estudos de caso do portfólio, um arquivo por caso.
-const casos = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/casos' }),
-  schema: z.object({
-    titulo: z.string(),
-    resumo: z.string(),
-    area: z.enum(['ARQUITETURA', 'DEVOPS', 'SRE', 'SECURITY']),
-    ordem: z.number().default(99),
-    destaque: z.boolean().default(false),
-    problema: z.string(),
-    restricoes: z.string(),
-    decisao: z.string(),
-    resultado: z.string(),
-    rascunho: z.boolean().default(false),
-  }),
-});
-
-// Vídeos do YouTube.
+// Vídeos do YouTube. A Home e /youtube/ mostram do mais recente para o mais antigo.
 const videos = defineCollection({
   loader: file('src/content/videos.yaml'),
   schema: z.object({
     titulo: z.string(),
     youtube: z.string(), // ID do vídeo
-    serie: z.enum(['ARQUITETURA AO VIVO', 'INCIDENT REPORT', 'RED TEAM VIEW']),
-    episodio: z.number(),
+    tipo: z.enum(['VÍDEO', 'CHANGELOG']).default('VÍDEO'),
     data: z.coerce.date(),
     duracao: z.string().optional(), // ex.: '18:42'
-    artigo: z.string().optional(), // id do artigo relacionado
   }),
 });
 
-export const collections = { experiencias, cursos, artigos, casos, videos };
+export const collections = { experiencias, cursos, videos };

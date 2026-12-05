@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Site pessoal de Felipe Rigler: currículo, portfólio, artigos e vídeos de arquitetura.",
+  "description": "Site pessoal de Felipe Rigler: currículo, vídeos do YouTube e cursos.",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -14,11 +14,7 @@
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.9",
-    "@astrojs/mdx": "^8.1.6",
-    "astro": "^7.4.12",
-    "playwright": "^1.56.0",
-    "rehype-mermaid": "^3.0.0"
+    "astro": "^7.4.12"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

@@ -1,12 +1,11 @@
-# Vídeos do YouTube. Para publicar um vídeo, apague o "[]" abaixo e adicione itens assim:
+# Vídeos do YouTube. Aparecem na Home (carrossel com os 6 mais recentes) e em /youtube/.
+# Para publicar um vídeo, apague o "[]" abaixo e adicione itens assim (a ordem não importa: vale a data):
 #
-# - id: ep01
-#   titulo: Desenhando uma arquitetura multi-região do zero
+# - id: v001
+#   titulo: Programo há 14 anos e nunca me senti tão atrasado
 #   youtube: dQw4w9WgXcQ          # só o ID que aparece depois de "watch?v=" no link
-#   serie: ARQUITETURA AO VIVO    # ARQUITETURA AO VIVO | INCIDENT REPORT | RED TEAM VIEW
-#   episodio: 1
-#   data: 2026-12-01
-#   duracao: "18:42"
-#   artigo: monolito-ou-microsservicos   # opcional: nome do arquivo do artigo, sem .md
+#   tipo: VÍDEO                   # VÍDEO | CHANGELOG
+#   data: 2026-12-10
+#   duracao: "18:42"              # opcional
 
 []

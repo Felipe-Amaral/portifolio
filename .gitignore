@@ -20,3 +20,6 @@ node_modules/
 
 # metadados do Windows
 *:Zone.Identifier
+
+# exportações da lista de espera (dados pessoais)
+/lista*.sql

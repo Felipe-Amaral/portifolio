@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import TitleLockup from '../components/TitleLockup.astro';
+import SectionHead from '../components/SectionHead.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { videos, formatarData } from '../lib/colecoes';
+import { site } from '../data/site';
+
+// Vitrine do canal: o vídeo mais recente em destaque e os demais em grade, sem texto de apoio.
+const lista = await videos();
+const [destaque, ...demais] = lista;
+const tipos = ['VÍDEO', 'CHANGELOG'];
+---
+
+<Base title="YouTube" description="Vídeos do canal de Felipe Rigler no YouTube: IA no dia a dia de quem programa, arquitetura, backend e o Changelog semanal.">
+  <section class="stack">
+    <TitleLockup kicker="DEBRIEF // YOUTUBE" lines={['NO AR', 'NO CANAL']} bar="VÍDEOS DO CANAL">
+      {site.links.youtube && (
+        <div class="row a-flicker d10">
+          <a class="btn btn--red" href={site.links.youtube} target="_blank" rel="me noopener noreferrer">INSCREVER NO CANAL ↗</a>
+        </div>
+      )}
+    </TitleLockup>
+  </section>
+
+  {destaque ? (
+    <section aria-label="Vídeo mais recente" class="stack">
+      <div class="embed a-flicker d8">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${destaque.data.youtube}`}
+          title={`Vídeo: ${destaque.data.titulo}`}
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="row row--between">
+        <strong>{destaque.data.titulo}</strong>
+        <span class="small muted">{destaque.data.tipo} // {formatarData(destaque.data.data)}</span>
+      </div>
+    </section>
+  ) : (
+    <section class="photo photo--video" aria-label="Primeiro vídeo em breve">
+      <i class="photo__sweep a-sweep d9" aria-hidden="true"></i>
+      <span class="corners corners--sm" aria-hidden="true"><i class="a-draw d4"></i><i class="a-draw d5"></i><i class="a-draw d6"></i><i class="a-draw d7"></i></span>
+      <div class="terminal">
+        <div class="cmd">$ ./render --video 01</div>
+        <div>[~] primeiro vídeo em edição</div>
+        <div>[+] status ..... <span class="ok">EM BREVE</span></div>
+      </div>
+    </section>
+  )}
+
+  {demais.length > 0 && (
+    <section aria-labelledby="todos" class="stack" data-filter>
+      <SectionHead id="todos" title="ARCHIVE // TODOS">
+        <div class="row" role="group" aria-label="Filtrar vídeos">
+          <button class="chip" type="button" data-filter-btn="*" aria-pressed="true">TODOS</button>
+          {tipos.map((t) => <button class="chip" type="button" data-filter-btn={t} aria-pressed="false">{t === 'VÍDEO' ? 'VÍDEOS' : t}</button>)}
+        </div>
+      </SectionHead>
+      <div class="grid">{demais.map((v) => <VideoCard video={v} filtro />)}</div>
+      <p class="empty" data-filter-empty hidden>[!] nada desse tipo ainda</p>
+    </section>
+  )}
+</Base>
+
+<script>
+  import '../scripts/filter';
+</script>
