@@ -12,12 +12,15 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // Banco da lista de espera: AINDA NÃO CONFIGURADO. Sem ele, o formulário de /laravelrust responde
-  // "lista ainda não abriu" e nada é gravado. Para ligar:
-  //   1. npx wrangler d1 create lista-laravelrust   (mostra o database_id)
-  //   2. cole aqui, no lugar deste comentário:
-  //      "d1_databases": [{ "binding": "DB", "database_name": "lista-laravelrust", "database_id": "<id>", "migrations_dir": "migrations" }],
-  //   3. npx wrangler d1 migrations apply lista-laravelrust --remote
+  // Banco da lista de espera (D1). A tabela vem de migrations/, aplicada pelo CI a cada deploy.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lista-laravelrust",
+      "database_id": "bad5a024-7df1-4d7e-abba-2bc4c0258859",
+      "migrations_dir": "migrations"
+    }
+  ],
   // Valores públicos. Segredos (UNSUB_SECRET, IP_SALT e, se usar e-mail automático, RESEND_API_KEY)
   // vão com `npx wrangler secret put NOME`. Com MAIL_FROM ou GUIDE_URL vazios, ninguém recebe e-mail:
   // a inscrição só fica guardada no banco.
