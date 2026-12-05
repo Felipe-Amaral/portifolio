@@ -97,8 +97,9 @@ Usa a identidade **Elefante de Cobre** (papel, cobre, DM Sans e Bitter itálico)
   Os estilos de cada elemento são as classes `s-*` do `laravelrust.css`; o comportamento está no `app.js`.
   Também ficam ali as páginas `obrigado/`, `privacidade/` e `sair/`, as imagens e as fontes.
 - **API:** `worker/index.js`, que só roda em `/api/*` (`run_worker_first` no `wrangler.jsonc`).
-  - `POST /api/lista` valida o e-mail, confere a origem, ignora robôs (campo escondido e envio rápido demais),
-    limita 5 inscrições por IP a cada 10 minutos (guarda só um hash do IP) e grava na tabela `leads` do D1.
+  - `POST /api/lista` valida o e-mail, confere a origem da requisição, ignora robôs (campo escondido e envio rápido
+    demais) e grava na tabela `leads` do D1 só nome, e-mail e nível em Rust, mais a data e a versão do aceite.
+    Não guarda IP nem de onde a pessoa veio.
     Sem JavaScript, o formulário também funciona e cai em `/laravelrust/obrigado/`.
   - `GET /api/sair` tira o e-mail da lista pelo link assinado que vai em cada e-mail.
 - **Banco:** D1 `lista-laravelrust`, com a tabela criada pelas migrações em `migrations/`.
@@ -107,7 +108,7 @@ Usa a identidade **Elefante de Cobre** (papel, cobre, DM Sans e Bitter itálico)
 
 Rode na pasta do projeto, depois de `npx wrangler login`:
 
-1. Crie o banco e cole o `database_id` que aparecer no `wrangler.jsonc`, no lugar de `COLE_AQUI_O_DATABASE_ID`:
+1. Crie o banco e ligue-o no `wrangler.jsonc`, colando o bloco `d1_databases` do comentário com o `database_id` que aparecer:
    ```bash
    npx wrangler d1 create lista-laravelrust
    ```
@@ -115,14 +116,12 @@ Rode na pasta do projeto, depois de `npx wrangler login`:
    ```bash
    npx wrangler d1 migrations apply lista-laravelrust --remote
    ```
-3. Crie os segredos, colando um texto aleatório longo em cada um (dá para gerar com `openssl rand -hex 32`):
+3. Crie o segredo do link de saída, colando um texto aleatório longo (dá para gerar com `openssl rand -hex 32`):
    ```bash
    npx wrangler secret put UNSUB_SECRET
-   npx wrangler secret put IP_SALT
    ```
 4. O token `CLOUDFLARE_API_TOKEN` usado pelo GitHub Actions precisa da permissão **Account › D1 › Edit**
    (painel da Cloudflare › My Profile › API Tokens). Sem ela, o deploy da `main` falha.
-5. Troque `[SEU E-MAIL DE CONTATO]` em `public/laravelrust/privacidade/index.html`.
 
 ### Testar a lista no seu computador
 
@@ -140,7 +139,7 @@ Variáveis só para o teste local vão num arquivo `.dev.vars` (fica fora do Git
 ### Ver e exportar a lista
 
 ```bash
-npx wrangler d1 execute lista-laravelrust --remote --command "SELECT email, nome, nivel, origem, criado_em FROM leads WHERE descadastrado_em IS NULL ORDER BY criado_em DESC"
+npx wrangler d1 execute lista-laravelrust --remote --command "SELECT email, nome, nivel, criado_em FROM leads WHERE descadastrado_em IS NULL ORDER BY criado_em DESC"
 npx wrangler d1 export lista-laravelrust --remote --output lista.sql   # cópia completa do banco
 ```
 
@@ -165,7 +164,7 @@ Erros de envio aparecem nos logs do Worker, no painel da Cloudflare.
   A única exceção é o chat da JivoChat na landing do curso: a CSP de `/laravelrust/*` no `_headers` libera
   `*.jivosite.com` só nessas páginas. O `npm run dev` não aplica o `_headers`; para ver o chat com a CSP de verdade,
   use o `wrangler dev` ou confira o console do navegador depois do deploy.
-- A API da lista barra robôs no próprio servidor, sem captcha de terceiros, e nunca guarda o IP, só um hash dele.
+- A API da lista barra robôs no próprio servidor, sem captcha de terceiros, e não guarda IP.
 - HSTS com preload, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy` e `Permissions-Policy`.
 - O Dependabot abre PRs semanais para atualizar dependências, e o CI roda `npm audit`.
 

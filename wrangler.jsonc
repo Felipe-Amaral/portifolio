@@ -18,7 +18,7 @@
   //   2. cole aqui, no lugar deste comentário:
   //      "d1_databases": [{ "binding": "DB", "database_name": "lista-laravelrust", "database_id": "<id>", "migrations_dir": "migrations" }],
   //   3. npx wrangler d1 migrations apply lista-laravelrust --remote
-  // Valores públicos. Segredos (UNSUB_SECRET, IP_SALT e, se usar e-mail automático, RESEND_API_KEY)
+  // Valores públicos. Segredos (UNSUB_SECRET e, se usar e-mail automático, RESEND_API_KEY)
   // vão com `npx wrangler secret put NOME`. Com MAIL_FROM ou GUIDE_URL vazios, ninguém recebe e-mail:
   // a inscrição só fica guardada no banco.
   "vars": {

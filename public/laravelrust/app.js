@@ -13,15 +13,6 @@
   var loadedAt = Date.now();
   var forms = Array.prototype.slice.call(document.querySelectorAll('form.js-lista'));
 
-  function origem() {
-    var p = new URLSearchParams(window.location.search);
-    var partes = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return p.get(k); }).filter(Boolean);
-    if (!partes.length && document.referrer) {
-      try { partes.push(new URL(document.referrer).hostname); } catch (e) { /* referrer inválido */ }
-    }
-    return partes.join(' / ').slice(0, 200);
-  }
-
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 
   function showSent(nome, guia) {
@@ -54,7 +45,6 @@
   // e-mail digitado num formulário aparece no outro
   forms.forEach(function (form) {
     form.noValidate = true;
-    if (form.origem) form.origem.value = origem();
     form.email.addEventListener('input', function () {
       forms.forEach(function (f) { if (f !== form) f.email.value = form.email.value; });
     });
@@ -75,7 +65,6 @@
         nome: nomeEl ? nomeEl.value.trim() : '',
         email: email,
         nivel: form.nivel ? form.nivel.value : '',
-        origem: form.origem ? form.origem.value : '',
         site: form.site ? form.site.value : '',
         t: loadedAt
       };
