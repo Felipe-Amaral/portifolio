@@ -11,6 +11,21 @@
   // ---------------------------------------------------------------- lista de espera
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var loadedAt = Date.now();
+
+  // De onde a pessoa chegou: parâmetros utm do link (ex.: ?utm_source=youtube&utm_medium=video&utm_campaign=acoplamento)
+  // ou o site que trouxe a pessoa até aqui. Vai junto com a inscrição; sem nada disso, "direto".
+  var origem = (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var utm = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return (q.get(k) || '').trim(); }).filter(Boolean);
+      if (utm.length) return utm.join(' / ').slice(0, 200);
+      if (document.referrer) {
+        var host = new URL(document.referrer).hostname;
+        if (host && host !== location.hostname) return ('site: ' + host).slice(0, 200);
+      }
+    } catch (e) { /* segue como direto */ }
+    return 'direto';
+  })();
   var forms = Array.prototype.slice.call(document.querySelectorAll('form.js-lista'));
 
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
@@ -65,6 +80,7 @@
         nome: nomeEl ? nomeEl.value.trim() : '',
         email: email,
         nivel: form.nivel ? form.nivel.value : '',
+        origem: origem,
         site: form.site ? form.site.value : '',
         t: loadedAt
       };

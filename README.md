@@ -99,7 +99,7 @@ Usa a identidade **Elefante de Cobre** (papel, cobre, DM Sans e Bitter itálico)
 - **API:** `worker/index.js`, que só roda em `/api/*` (`run_worker_first` no `wrangler.jsonc`).
   - `POST /api/lista` valida o e-mail, confere a origem da requisição, ignora robôs (campo escondido e envio rápido
     demais) e grava na tabela `leads` do D1 só nome, e-mail e nível em Rust, mais a data e a versão do aceite.
-    Não guarda IP nem de onde a pessoa veio.
+    Guarda de onde a pessoa veio (utm do link ou site de origem, a primeira vez); não guarda IP.
     Sem JavaScript, o formulário também funciona e cai em `/laravelrust/obrigado/`.
   - `GET /api/sair` tira o e-mail da lista pelo link assinado que vai em cada e-mail.
 - **Banco:** D1 `lista-laravelrust`, com a tabela criada pelas migrações em `migrations/`.
