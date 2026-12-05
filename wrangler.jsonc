@@ -21,7 +21,7 @@
       "migrations_dir": "migrations"
     }
   ],
-  // Valores públicos. Segredos (UNSUB_SECRET, IP_SALT e, se usar e-mail automático, RESEND_API_KEY)
+  // Valores públicos. Segredos (UNSUB_SECRET e, se usar e-mail automático, RESEND_API_KEY)
   // vão com `npx wrangler secret put NOME`. Com MAIL_FROM ou GUIDE_URL vazios, ninguém recebe e-mail:
   // a inscrição só fica guardada no banco.
   "vars": {

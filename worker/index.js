@@ -9,7 +9,6 @@
 // Bindings e variáveis (wrangler.jsonc e `wrangler secret put`):
 //   DB               banco D1 com a tabela leads (migrations/0001_lista_laravelrust.sql)
 //   ALLOWED_ORIGINS  origens aceitas, separadas por vírgula (ex.: https://feliperigler.dev)
-//   IP_SALT          segredo usado no hash do IP (opcional; sem ele usa um valor fixo)
 //   UNSUB_SECRET     segredo que assina o link de saída (necessário para o envio de e-mails)
 //   RESEND_API_KEY   chave do Resend (opcional: sem ela ninguém recebe e-mail, só fica na lista)
 //   MAIL_FROM        remetente, ex.: Felipe Rigler <curso@feliperigler.dev>
@@ -17,8 +16,7 @@
 
 const NIVEIS = new Set(['', 'nunca', 'pouco', 'producao']);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const CONSENTIMENTO = 'lista-laravelrust-2026-12'; // versão do texto que a pessoa aceitou
-const LIMITE_POR_IP = 5; // inscrições por IP a cada 10 minutos
+const CONSENTIMENTO = 'lista-laravelrust-2026-12-05'; // versão do texto aceito (12-05: lista única, inclui os próximos lançamentos)
 const PAGINA = '/laravelrust/';
 
 export default {
@@ -57,7 +55,6 @@ async function inscrever(request, env, ctx, url) {
   const email = String(dados.email || '').trim().toLowerCase();
   const nome = limpar(dados.nome, 80);
   const nivel = NIVEIS.has(String(dados.nivel || '')) ? String(dados.nivel || '') : '';
-  const origem = limpar(dados.origem, 200);
 
   // Robôs: campo escondido preenchido ou envio rápido demais. Responde "ok" sem gravar nada.
   const t = Number(dados.t || 0);
@@ -67,27 +64,19 @@ async function inscrever(request, env, ctx, url) {
     return responder(false, 400, { erro: 'Confere o e-mail? Parece que falta alguma coisa.' });
   }
 
-  const ipHash = await sha256Hex(`${request.headers.get('CF-Connecting-IP') || ''}|${env.IP_SALT || 'laravelrust'}`);
-  const recentes = await env.DB.prepare(
-    "SELECT COUNT(*) AS n FROM leads WHERE ip_hash = ?1 AND atualizado_em > datetime('now', '-10 minutes')",
-  ).bind(ipHash).first();
-  if (recentes && recentes.n >= LIMITE_POR_IP) {
-    return responder(false, 429, { erro: 'Muitas inscrições seguidas daqui. Tenta de novo daqui a pouco.' });
-  }
-
+  // A lista guarda só nome, e-mail e nível em Rust (mais a data e a versão do aceite). Nada de IP.
   const linha = await env.DB.prepare(
-    `INSERT INTO leads (email, nome, nivel, origem, ip_hash, consentimento, consentido_em)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, datetime('now'))
+    `INSERT INTO leads (email, nome, nivel, consentimento, consentido_em)
+     VALUES (?1, ?2, ?3, ?4, datetime('now'))
      ON CONFLICT(email) DO UPDATE SET
        nome = COALESCE(NULLIF(excluded.nome, ''), leads.nome),
        nivel = COALESCE(NULLIF(excluded.nivel, ''), leads.nivel),
-       ip_hash = excluded.ip_hash,
        consentimento = excluded.consentimento,
        consentido_em = excluded.consentido_em,
        atualizado_em = datetime('now'),
        descadastrado_em = NULL
      RETURNING guia_enviado_em`,
-  ).bind(email, nome, nivel, origem, ipHash, CONSENTIMENTO).first();
+  ).bind(email, nome, nivel, CONSENTIMENTO).first();
 
   const envioAtivo = Boolean(env.RESEND_API_KEY && env.MAIL_FROM && env.GUIDE_URL && env.UNSUB_SECRET);
   if (envioAtivo && !(linha && linha.guia_enviado_em)) {
@@ -189,11 +178,6 @@ function json(corpo, status = 200, headers = {}) {
     status,
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
   });
-}
-
-async function sha256Hex(texto) {
-  const dig = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
-  return [...new Uint8Array(dig)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
 
 async function assinar(segredo, texto) {
