@@ -364,7 +364,7 @@ a.card:hover { border-color: var(--red); color: var(--ink); }
    Com JavaScript (scripts/carousel.ts, adiciona .is-js): setas, contador e trilha de progresso,
    e os vídeos fora de foco ficam apagados. */
 .car { display: flex; flex-direction: column; gap: 22px; }
-.car__controls { display: flex; align-items: center; gap: 10px; }
+.car__controls { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
 .car__count { min-width: 76px; font-size: 16px; line-height: 44px; color: var(--ink-muted); text-align: right; }
 .car__count b { color: var(--ink); font-weight: 700; }
 .car__arrow {
