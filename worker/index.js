@@ -55,7 +55,7 @@ async function inscrever(request, env, ctx, url) {
   const email = String(dados.email || '').trim().toLowerCase();
   const nome = limpar(dados.nome, 80);
   const nivel = NIVEIS.has(String(dados.nivel || '')) ? String(dados.nivel || '') : '';
-  // Caixa "Também quero receber os lançamentos dos próximos cursos": consentimento separado, desmarcado por padrão.
+  // Caixa "Receber os próximos lançamentos": consentimento separado, desmarcado por padrão.
   const outros = ['1', 'on', 'true'].includes(String(dados.outros || '').toLowerCase()) ? 1 : 0;
 
   // Robôs: campo escondido preenchido ou envio rápido demais. Responde "ok" sem gravar nada.

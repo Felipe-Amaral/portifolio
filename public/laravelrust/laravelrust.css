@@ -245,6 +245,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2F6E
 .s-98d808f{position: fixed; left: 16px; right: 16px; bottom: 16px; min-height: 56px; align-items: center; justify-content: center; border: 3px solid #231D19; border-radius: 16px; background: #C8662E; color: #FFF8EE; box-shadow: 0 5px 0 #231D19; font-weight: 800; font-size: 18px; text-decoration: none}
 /* páginas simples (obrigado, privacidade, saída da lista) */
 .lp-opt{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;font-weight:500;cursor:pointer}.lp-opt input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#C8662E;cursor:pointer}.lp-opt--full{flex:1 1 100%}
+.lp-opt-ok{display:none;margin:-8px 0 0 30px;font-size:14px;line-height:1.4;font-weight:700;color:#2F6E63}.lp-opt:has(input:checked)+.lp-opt-ok{display:block}.lp-opt--full+.lp-opt-ok{flex:1 1 100%;margin-top:-6px}
 .lp-page{background:#F5EEE4;color:#231D19;font-family:'DM Sans',system-ui,sans-serif;min-height:100vh}
 .lp-page-in{max-width:760px;margin:0 auto;padding:40px clamp(20px,4vw,48px) 80px;display:flex;flex-direction:column;gap:20px}
 .lp-page-top{font-weight:800;font-size:15px;letter-spacing:3.5px;text-transform:uppercase}

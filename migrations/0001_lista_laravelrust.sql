@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS leads (
   email            TEXT NOT NULL UNIQUE,
   nome             TEXT,
   nivel            TEXT,              -- '', nunca, pouco, producao
-  aceita_outros    INTEGER NOT NULL DEFAULT 0, -- 1 = marcou "quero receber os lançamentos dos próximos cursos"
+  aceita_outros    INTEGER NOT NULL DEFAULT 0, -- 1 = marcou "Receber os próximos lançamentos"
   consentimento    TEXT NOT NULL,     -- versão do texto aceito
   consentido_em    TEXT NOT NULL,
   criado_em        TEXT NOT NULL DEFAULT (datetime('now')),
