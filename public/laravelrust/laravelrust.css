@@ -144,19 +144,25 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2F6E
 .s-f115539{display: block; font-family: 'Bitter', Georgia, serif; font-style: italic; font-weight: 900; font-size: clamp(36px, 4.7vw, 64px); color: #C8662E; margin-top: 4px}
 .s-2158391{display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start}
 .s-a596ec7{flex: 1 1 580px; min-width: 0; background: #FFF8EE; border: 2.5px solid #E4D8CA; border-radius: 26px; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 26px}
-.s-3adaf2f{font-weight: 700; font-size: 21px}
-.s-90543b1{display: flex; flex-direction: column; gap: 10px}
-.s-fab4fc9{display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px}
-.s-0dae9b4{font-weight: 800; font-size: 23px}
-.s-ea30d27{font-weight: 500; font-size: 17px; color: #6E645B}
-.s-fabea25{color: #231D19}
-.s-cfc5670{position: relative; height: 40px}
-.s-8fccb2c{position: absolute; left: 0; top: 2px; width: 70%; height: 36px; border-radius: 18px; background: #E4D8CA}
-.s-3f57285{position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 16px; width: 100%}
-.s-0ff26e7{width: 3.8%; min-width: 40px; height: 40px; border-radius: 20px; background: #9C9289; border: 3px solid #231D19}
-.s-b02c495{font-weight: 900; font-size: clamp(24px, 2.6vw, 34px); line-height: 1}
-.s-7301921{width: 70%; min-width: 40px; height: 40px; border-radius: 20px; background-color: #C8662E; background-image: radial-gradient(circle, #97461C 3.4px, transparent 4px); background-size: 52px 34px; background-position: 26px 0; border: 3px solid #231D19}
-.s-1fe95d7{font-weight: 900; font-size: clamp(24px, 2.6vw, 34px); line-height: 1; color: #97461C}
+.s-f760ceb{display: flex; flex-wrap: wrap; gap: 28px 40px}
+.s-82d4f56{flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 14px}
+.s-a981cb7{display: flex; flex-direction: column; gap: 2px}
+.s-9bbc40d{font-weight: 700; font-size: 19px}
+.s-b9dba39{font-weight: 500; font-size: 15px; color: #6E645B}
+.s-d08feb7{display: flex; flex-direction: column; gap: 6px}
+.s-908d394{font-weight: 800; font-size: 18px}
+.s-359f567{position: relative; height: 38px}
+.s-9dfbb5f{position: absolute; left: 0; top: 2px; width: 58%; height: 34px; border-radius: 17px; background: #E4D8CA}
+.s-8d787ef{position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 12px; width: 100%}
+.s-3bc8556{width: 3.2%; min-width: 38px; flex: none; height: 38px; border-radius: 19px; background: #9C9289; border: 3px solid #231D19}
+.s-808452e{font-weight: 900; font-size: clamp(22px, 2.3vw, 30px); line-height: 1; white-space: nowrap}
+.s-d855008{width: 58%; min-width: 38px; flex: none; height: 38px; border-radius: 19px; background-color: #C8662E; background-image: radial-gradient(circle, #97461C 3.4px, transparent 4px); background-size: 52px 34px; background-position: 26px 0; border: 3px solid #231D19}
+.s-019eb45{font-weight: 900; font-size: clamp(22px, 2.3vw, 30px); line-height: 1; white-space: nowrap; color: #97461C}
+.s-8cb59d7{width: 58%; min-width: 38px; flex: none; height: 38px; border-radius: 19px; background: #9C9289; border: 3px solid #231D19}
+.s-e2ed0d4{width: 21.6%; min-width: 38px; flex: none; height: 38px; border-radius: 19px; background-color: #C8662E; background-image: radial-gradient(circle, #97461C 3.4px, transparent 4px); background-size: 52px 34px; background-position: 26px 0; border: 3px solid #231D19}
+.s-ec7284d{flex: 1 1 90px; min-width: 0; background: #F5EEE4; border: 2px solid #E4D8CA; border-radius: 18px; padding: 14px clamp(10px, 1.4vw, 18px); display: flex; flex-direction: column; gap: 6px}
+.s-f343d99{font-weight: 900; font-size: clamp(26px, 3vw, 40px); line-height: 1; color: #C8662E}
+.s-8667969{font-weight: 800; font-size: clamp(13px, 1.4vw, 15px); line-height: 1.3}
 .s-51a205e{margin: 0; font-size: 15px; line-height: 1.5; color: #6E645B; font-weight: 500}
 .s-7b9599c{flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px}
 .s-0d874e3{margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px}

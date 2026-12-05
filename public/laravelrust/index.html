@@ -120,28 +120,60 @@
 </h2>
 <div class="s-2158391">
 <div id="lp-bench" class="lp-rv s-a596ec7">
-<div class="s-3adaf2f">Requisições por segundo <span class="s-d38a206">· mesmo app, mesma instância</span></div>
-<div class="s-90543b1">
-<div class="s-fab4fc9"><span class="s-0dae9b4">Laravel PHP</span><span class="s-ea30d27">Com 50 req/s: CPU <b class="js-count s-fabea25" data-to="52" data-suffix="%">52%</b> · RAM <b class="js-count s-fabea25" data-to="134" data-suffix=" MB">134 MB</b></span></div>
-<div class="s-cfc5670">
-<div class="s-8fccb2c"></div>
-<div class="s-3f57285">
-<div class="js-bar s-0ff26e7" data-w="3.8"></div>
-<span class="js-count s-b02c495" data-to="97">97</span>
+<div class="s-f760ceb">
+<div class="s-82d4f56">
+<div class="s-a981cb7"><span class="s-9bbc40d">Requisições por segundo</span><span class="s-b9dba39">mais é melhor</span></div>
+<div class="s-d08feb7">
+<span class="s-908d394">Laravel PHP</span>
+<div class="s-359f567">
+<div class="s-9dfbb5f"></div>
+<div class="s-8d787ef">
+<div class="js-bar s-3bc8556" data-w="3.2"></div>
+<span class="js-count s-808452e" data-to="97">97</span>
 </div>
 </div>
 </div>
-<div class="s-90543b1">
-<div class="s-fab4fc9"><span class="s-0dae9b4">Laravel Rust</span><span class="s-ea30d27">Com 50 req/s: CPU <b class="js-count s-fabea25" data-to="4" data-suffix="%">4%</b> · RAM <b class="js-count s-fabea25" data-to="16" data-suffix=" MB">16 MB</b></span></div>
-<div class="s-cfc5670">
-<div class="s-8fccb2c"></div>
-<div class="s-3f57285">
-<div class="js-bar s-7301921" data-w="70"></div>
-<span class="js-count s-1fe95d7" data-to="1774">1.774</span>
+<div class="s-d08feb7">
+<span class="s-908d394">Laravel Rust</span>
+<div class="s-359f567">
+<div class="s-9dfbb5f"></div>
+<div class="s-8d787ef">
+<div class="js-bar s-d855008" data-w="58"></div>
+<span class="js-count s-019eb45" data-to="1774">1.774</span>
 </div>
 </div>
 </div>
-<p class="s-51a205e">Melhor janela de 10 s sob carga do k6, numa API JSON simples, em instâncias iguais de 4 GB no Laravel Cloud. CPU e RAM: o maior valor medido com 50 req/s constantes. Fonte: <a href="https://laravel.com/blog/laravel-rust-benchmark" target="_blank" rel="noopener noreferrer">benchmark publicado pelo Laravel</a> em 1º/12/2026.</p>
+</div>
+<div class="s-82d4f56">
+<div class="s-a981cb7"><span class="s-9bbc40d">RAM no teste de carga</span><span class="s-b9dba39">menos é melhor</span></div>
+<div class="s-d08feb7">
+<span class="s-908d394">Laravel PHP</span>
+<div class="s-359f567">
+<div class="s-9dfbb5f"></div>
+<div class="s-8d787ef">
+<div class="js-bar s-8cb59d7" data-w="58"></div>
+<span class="js-count s-808452e" data-to="481" data-suffix=" MB">481 MB</span>
+</div>
+</div>
+</div>
+<div class="s-d08feb7">
+<span class="s-908d394">Laravel Rust</span>
+<div class="s-359f567">
+<div class="s-9dfbb5f"></div>
+<div class="s-8d787ef">
+<div class="js-bar s-e2ed0d4" data-w="21.6"></div>
+<span class="js-count s-019eb45" data-to="179" data-suffix=" MB">179 MB</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="s-15895b3">
+<div class="s-ec7284d"><span class="s-f343d99">18x</span><span class="s-8667969">mais requisições por segundo</span></div>
+<div class="s-ec7284d"><span class="s-f343d99">2,7x</span><span class="s-8667969">menos RAM no teste de carga</span></div>
+<div class="s-ec7284d"><span class="s-f343d99">8x</span><span class="s-8667969">menos RAM com 50 req/s</span></div>
+</div>
+<p class="s-51a205e">Teste de carga: tráfego subindo até 2.000 req/s, melhor janela de 10 s. Com 50 req/s: maior valor medido com tráfego constante. API JSON simples, instâncias iguais de 4 GB no Laravel Cloud. Fonte: <a href="https://laravel.com/blog/laravel-rust-benchmark" target="_blank" rel="noopener noreferrer">benchmark publicado pelo Laravel</a> em 1º/12/2026.</p>
 </div>
 <div class="s-7b9599c">
 <ul class="s-0d874e3">
