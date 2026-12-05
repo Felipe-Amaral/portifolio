@@ -99,7 +99,7 @@
 
   // ---------------------------------------------------------------- revelação das seções
   var revealIds = ['agora', 'muda', 'muda-cards', 'lp-term', 'programa', 'prog-list', 'prog-bonus', 'para-quem',
-    'sobre', 'duvidas', 'faq1', 'faq2', 'faq3', 'faq4', 'faq5', 'faq6', 'faq7', 'faq8', 'final'];
+    'sobre', 'duvidas', 'faq1', 'faq2', 'faq3', 'faq4', 'faq5', 'faq6', 'faq7', 'faq8', 'pergunta', 'final'];
   var limit = window.innerHeight * 0.9;
   var onReveal = {};
   var revealIO = new IntersectionObserver(function (entries) {

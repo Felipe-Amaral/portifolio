@@ -168,7 +168,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2F6E
 .s-0d874e3{margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px}
 .s-75f5358{display: flex; gap: 12px; font-size: 18px; line-height: 1.45; font-weight: 500}
 .s-81ffde9{flex: none; margin-top: 2px}
-.s-368ed80{margin: 6px 0 0; font-family: 'Bitter', Georgia, serif; font-style: italic; font-weight: 600; font-size: 23px; line-height: 1.3; color: #97461C}
+.s-f038cdb{margin: 6px 0 0; font-family: 'Bitter', Georgia, serif; font-style: italic; font-weight: 600; font-size: 23px; line-height: 1.3; color: #97461C; text-align: center}
 .s-2c9f27b{max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px); border-top: 2.5px solid #E4D8CA}
 .s-adb2a13{display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between}
 .s-c40a943{margin: 18px 0 0; line-height: 1}
@@ -263,6 +263,11 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2F6E
 .s-61505ac{margin: 0; font-weight: 800; font-size: 20px; line-height: 1.3}
 .s-5040561{color: #97461C; margin-right: 8px}
 .s-c6c5ebe{margin: 0; font-size: 17px; line-height: 1.55; font-weight: 500}
+.s-5ce5313{max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 48px; border-top: 2.5px solid #E4D8CA}
+.s-e46b432{margin: 0 auto; max-width: 880px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px}
+.s-2cabf64{margin: 0; font-family: 'Bitter', Georgia, serif; font-style: italic; font-weight: 900; font-size: clamp(30px, 3.8vw, 50px); line-height: 1.15; color: #C8662E}
+.s-067f87e{font-size: 16px; line-height: 1.5; font-weight: 500; color: #6E645B}
+.s-dca56fa{margin: 6px 0 0; font-weight: 800; font-size: clamp(20px, 2vw, 24px); line-height: 1.3}
 .s-610790c{max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 48px) 80px}
 .s-afe4154{position: relative; overflow: hidden; background: #FFF8EE; border: 2.5px solid #E4D8CA; border-radius: 32px; padding: clamp(26px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 36px; align-items: center}
 .s-ff39362{flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; position: relative}
