@@ -42,12 +42,6 @@
     });
   });
 
-  // a caixa dos próximos lançamentos marcada num formulário fica marcada no outro
-  var caixas = Array.prototype.slice.call(document.querySelectorAll('input[name="outros"]'));
-  caixas.forEach(function (cb) {
-    cb.addEventListener('change', function () { caixas.forEach(function (o) { o.checked = cb.checked; }); });
-  });
-
   // e-mail digitado num formulário aparece no outro
   forms.forEach(function (form) {
     form.noValidate = true;
@@ -71,7 +65,6 @@
         nome: nomeEl ? nomeEl.value.trim() : '',
         email: email,
         nivel: form.nivel ? form.nivel.value : '',
-        outros: form.outros && form.outros.checked ? '1' : '',
         site: form.site ? form.site.value : '',
         t: loadedAt
       };

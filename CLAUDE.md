@@ -70,4 +70,4 @@ a cada push na `main`. Textos do site em português do Brasil.
   Guarda no D1 (`lista-laravelrust`, tabela `leads`, migrações em `migrations/`). **O D1 ainda não está configurado**:
   enquanto não estiver, a API responde 503 ("a lista abre em breve"); o passo a passo está no `wrangler.jsonc`. Envio do guia por e-mail é opcional
   (Resend), ligado pelas variáveis do `wrangler.jsonc` e pelos segredos `RESEND_API_KEY` e `UNSUB_SECRET`.
-- Ver a lista: `npx wrangler d1 execute lista-laravelrust --remote --command "SELECT email, nome, nivel, aceita_outros, criado_em FROM leads WHERE descadastrado_em IS NULL ORDER BY criado_em DESC"`.
+- Ver a lista: `npx wrangler d1 execute lista-laravelrust --remote --command "SELECT email, nome, nivel, criado_em FROM leads WHERE descadastrado_em IS NULL ORDER BY criado_em DESC"`.

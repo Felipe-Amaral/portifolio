@@ -139,7 +139,7 @@ Variáveis só para o teste local vão num arquivo `.dev.vars` (fica fora do Git
 ### Ver e exportar a lista
 
 ```bash
-npx wrangler d1 execute lista-laravelrust --remote --command "SELECT email, nome, nivel, aceita_outros, criado_em FROM leads WHERE descadastrado_em IS NULL ORDER BY criado_em DESC"
+npx wrangler d1 execute lista-laravelrust --remote --command "SELECT email, nome, nivel, criado_em FROM leads WHERE descadastrado_em IS NULL ORDER BY criado_em DESC"
 npx wrangler d1 export lista-laravelrust --remote --output lista.sql   # cópia completa do banco
 ```
 
