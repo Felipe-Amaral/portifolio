@@ -151,15 +151,15 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2F6E
 .s-b9dba39{font-weight: 500; font-size: 15px; color: #6E645B}
 .s-d08feb7{display: flex; flex-direction: column; gap: 6px}
 .s-908d394{font-weight: 800; font-size: 18px}
-.s-359f567{position: relative; height: 38px}
-.s-9dfbb5f{position: absolute; left: 0; top: 2px; width: 58%; height: 34px; border-radius: 17px; background: #E4D8CA}
-.s-8d787ef{position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 12px; width: 100%}
-.s-3bc8556{width: 3.2%; min-width: 38px; flex: none; height: 38px; border-radius: 19px; background: #9C9289; border: 3px solid #231D19}
+.s-b264e9d{display: flex; align-items: center; gap: 12px}
+.s-1da3b18{position: relative; flex: none; width: 58%; height: 38px}
+.s-3be1390{position: absolute; left: 0; top: 2px; width: 100%; height: 34px; border-radius: 17px; background: #E4D8CA}
+.s-520d2b0{width: 5.5%; position: absolute; left: 0; top: 0; min-width: 38px; height: 38px; border-radius: 19px; background: #9C9289; border: 3px solid #231D19; box-sizing: border-box}
 .s-808452e{font-weight: 900; font-size: clamp(22px, 2.3vw, 30px); line-height: 1; white-space: nowrap}
-.s-d855008{width: 58%; min-width: 38px; flex: none; height: 38px; border-radius: 19px; background-color: #C8662E; background-image: radial-gradient(circle, #97461C 3.4px, transparent 4px); background-size: 52px 34px; background-position: 26px 0; border: 3px solid #231D19}
+.s-2edc625{width: 100%; position: absolute; left: 0; top: 0; min-width: 38px; height: 38px; border-radius: 19px; background-color: #C8662E; background-image: radial-gradient(circle, #97461C 3.4px, transparent 4px); background-size: 52px 34px; background-position: 26px 0; border: 3px solid #231D19; box-sizing: border-box}
 .s-019eb45{font-weight: 900; font-size: clamp(22px, 2.3vw, 30px); line-height: 1; white-space: nowrap; color: #97461C}
-.s-8cb59d7{width: 58%; min-width: 38px; flex: none; height: 38px; border-radius: 19px; background: #9C9289; border: 3px solid #231D19}
-.s-e2ed0d4{width: 21.6%; min-width: 38px; flex: none; height: 38px; border-radius: 19px; background-color: #C8662E; background-image: radial-gradient(circle, #97461C 3.4px, transparent 4px); background-size: 52px 34px; background-position: 26px 0; border: 3px solid #231D19}
+.s-5d809f5{width: 100%; position: absolute; left: 0; top: 0; min-width: 38px; height: 38px; border-radius: 19px; background: #9C9289; border: 3px solid #231D19; box-sizing: border-box}
+.s-bbd2fe5{width: 37.2%; position: absolute; left: 0; top: 0; min-width: 38px; height: 38px; border-radius: 19px; background-color: #C8662E; background-image: radial-gradient(circle, #97461C 3.4px, transparent 4px); background-size: 52px 34px; background-position: 26px 0; border: 3px solid #231D19; box-sizing: border-box}
 .s-ec7284d{flex: 1 1 90px; min-width: 0; background: #F5EEE4; border: 2px solid #E4D8CA; border-radius: 18px; padding: 14px clamp(10px, 1.4vw, 18px); display: flex; flex-direction: column; gap: 6px}
 .s-f343d99{font-weight: 900; font-size: clamp(26px, 3vw, 40px); line-height: 1; color: #C8662E}
 .s-8667969{font-weight: 800; font-size: clamp(13px, 1.4vw, 15px); line-height: 1.3}
