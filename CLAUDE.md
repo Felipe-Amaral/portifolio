@@ -67,7 +67,7 @@ a cada push na `main`. Textos do site em português do Brasil.
 - Único script de terceiros do site: o chat da JivoChat, só em `public/laravelrust/index.html`, com uma CSP própria
   para `/laravelrust/*` no `_headers` (libera `*.jivosite.com` e estilos inline). Não leve isso para outras páginas.
 - O formulário envia para `POST /api/lista`, o único código de Worker do site (`worker/index.js`, só roda em `/api/*`).
-  Guarda no D1 (`lista-laravelrust`, tabela `leads`, migrações em `migrations/`). **O D1 ainda não está configurado**:
-  enquanto não estiver, a API responde 503 ("a lista abre em breve"); o passo a passo está no `wrangler.jsonc`. Envio do guia por e-mail é opcional
+  Guarda no D1 (`lista-laravelrust`, tabela `leads`, migrações em `migrations/`). O CI aplica as migrações
+  novas antes de cada deploy (o token da Cloudflare tem permissão D1 Edit). Envio do guia por e-mail é opcional
   (Resend), ligado pelas variáveis do `wrangler.jsonc` e pelos segredos `RESEND_API_KEY` e `UNSUB_SECRET`.
 - Ver a lista: `npx wrangler d1 execute lista-laravelrust --remote --command "SELECT email, nome, nivel, criado_em FROM leads WHERE descadastrado_em IS NULL ORDER BY criado_em DESC"`.

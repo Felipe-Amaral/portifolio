@@ -104,24 +104,17 @@ Usa a identidade **Elefante de Cobre** (papel, cobre, DM Sans e Bitter itálico)
   - `GET /api/sair` tira o e-mail da lista pelo link assinado que vai em cada e-mail.
 - **Banco:** D1 `lista-laravelrust`, com a tabela criada pelas migrações em `migrations/`.
 
-### Configurar pela primeira vez
+### Configuração
 
-Rode na pasta do projeto, depois de `npx wrangler login`:
-
-1. Crie o banco e ligue-o no `wrangler.jsonc`, colando o bloco `d1_databases` do comentário com o `database_id` que aparecer:
-   ```bash
-   npx wrangler d1 create lista-laravelrust
-   ```
-2. Crie a tabela no banco de produção:
-   ```bash
-   npx wrangler d1 migrations apply lista-laravelrust --remote
-   ```
-3. Crie o segredo do link de saída, colando um texto aleatório longo (dá para gerar com `openssl rand -hex 32`):
-   ```bash
-   npx wrangler secret put UNSUB_SECRET
-   ```
-4. O token `CLOUDFLARE_API_TOKEN` usado pelo GitHub Actions precisa da permissão **Account › D1 › Edit**
-   (painel da Cloudflare › My Profile › API Tokens). Sem ela, o deploy da `main` falha.
+- O banco `lista-laravelrust` já existe e está ligado no `wrangler.jsonc`. O GitHub Actions aplica as migrações
+  novas de `migrations/` antes de cada deploy da `main`; para isso, o token `CLOUDFLARE_API_TOKEN` precisa da permissão
+  **Account › D1 › Edit** (painel da Cloudflare › My Profile › API Tokens).
+- Mudou a tabela? Crie uma migração nova (`0003_...sql`). Não edite as que já foram aplicadas.
+- O link de saída que vai em cada e-mail precisa do segredo `UNSUB_SECRET`. Se ainda não existir, crie colando um texto
+  aleatório longo (dá para gerar com `openssl rand -hex 32`):
+  ```bash
+  npx wrangler secret put UNSUB_SECRET
+  ```
 
 ### Testar a lista no seu computador
 

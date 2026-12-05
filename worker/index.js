@@ -16,7 +16,7 @@
 
 const NIVEIS = new Set(['', 'nunca', 'pouco', 'producao']);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const CONSENTIMENTO = 'lista-laravelrust-2026-12'; // versão do texto que a pessoa aceitou
+const CONSENTIMENTO = 'lista-laravelrust-2026-12-05'; // versão do texto aceito (12-05: lista única, inclui os próximos lançamentos)
 const PAGINA = '/laravelrust/';
 
 export default {
